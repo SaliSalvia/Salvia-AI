@@ -1,91 +1,108 @@
-```text
-             .,.................;,
-           ,,.                .:.
-          ,.   ,,..........,:,,
-        .,    .:.                      .,.:,
-        ,.          . ....,,          ,, ,,
-         ,,...........    .: :,,,.., .. ,. .:,,,,.:....,...:
-                   .:,   ,:..:,,:  ,,. ,  .,,,,:. ,:. ,,,,,
-     ................   ,,,..,,, .,,. :.....,,:  ,,  :.
-   ,,.                .,.,. ,,,..::,...:;, .,,..,:..:
- .,.  ...,...,,,,,,,,,,. :,,,,,,..,.,.,..,,........,
-.;::;:::.  .,,,,,,,,,...,....,;.
-         .,.                .:.
-        ,,   .,..........,::,       ....          ..
-       ,.    ,,........,  .        .,.:.        .:.:.
-       ,,      .       .;. ,,,.,, .: ,,,,, .,.:.,:;..,,,.,,
-        ,,........:.   .:.::,:: ,;, :.,, ;,,.,;, ,, ::::: :,
-     .............,   ,:,,,,:, .;, :. ,. :,.,:, ,,,,,,:, .,
-   ,,....            ::,. :::  ;:  ,;.,,  ,,,, ,;,. :,: .:
- ,,.   ............,, .,.,.,,.,,.,.,,  :.,. :.,,,,...,,.,,
-;+::;;:,..........
-```
+<div align="center">
 
-# Salvia AI v4 - World-Class Flutter App
+# Salvia AI
+### اپلیکیشن چت هوش مصنوعی و استودیوی تصویر برای Android و iOS
 
-Premium AI chat and image studio app with Clean Architecture.
+**یک کلاینت چندارائه‌دهنده برای گفت‌وگوی استریم‌شده و تولید تصویر، با معماری Clean و مدیریت محلی تنظیمات.**
 
-## Setup & Build
+![Flutter](https://img.shields.io/badge/Flutter-3.24-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)
+![Architecture](https://img.shields.io/badge/Architecture-Clean%20MVVM-6C63FF)
+![Status](https://img.shields.io/badge/Status-MVP-orange)
 
-1. Upload all files to a new GitHub repository
-2. Go to the "Actions" tab
-3. The "Build Salvia AI APK" workflow runs automatically
-4. Download `salvia-ai-apk` from Artifacts
+</div>
 
-## Architecture
+---
 
-- Clean MVVM + Riverpod
-- Feature-first folder structure
-- fpdart Either types for error handling
-- Hive for local cache, flutter_secure_storage for API keys
+## معرفی
 
-# Salvia AI v4 — Premium AI Chat & Image Studio (Flutter)
+**Salvia AI** یک اپلیکیشن Flutter برای دسترسی به سرویس‌های هوش مصنوعی از طریق تنظیمات Provider و کلید API شخصی کاربر است. برنامه دو تجربه اصلی را در یک محیط ارائه می‌کند: گفت‌وگوی متنی با دریافت استریم پاسخ و استودیوی تصویر برای تولید و مشاهده خروجی‌های تصویری.
 
-Premium AI chat and image studio app for Android and iOS, built with Clean Architecture. Part of the Sali/Salvia AI project family (siblings: Personal-AI---HCN — flagship native workspace · Sali-ZZZ — Z.ai native client · SaliX-ai — experiment bed).
+این پروژه در وضعیت **MVP** مستند شده است؛ بنابراین نباید آن را محصولی با تضمین کیفیت، پوشش آزمون یا انتشار نهایی در همه پلتفرم‌ها معرفی کرد.
 
-> **Status: MVP-level.** Core features work and CI builds APKs; see the [Product Readiness Scorecard](docs/PRODUCT_READINESS_SCORECARD.md) for the honest gap list (QA gates, localization, release pipeline, product differentiation).
+## قابلیت‌های فعلی
 
-## Features
+- چت هوش مصنوعی با دریافت تدریجی پاسخ‌ها.
+- استودیوی تصویر برای تولید، نمایش و مرور تصاویر.
+- پیکربندی Provider و کلید API توسط کاربر (BYOK).
+- نگهداری کلیدها با flutter_secure_storage.
+- تنظیمات برنامه و ذخیره‌سازی محلی ترجیحات.
+- رابط کاربری با اجزای بصری، انیمیشن و تم قابل توسعه.
+- ساختار Feature-first برای توسعه جداگانه قابلیت‌ها.
 
-- 💬 **AI chat** with streamed responses
-- 🎨 **Image studio** — generation with gallery/viewer (image_picker, photo_view)
-- 🔑 **Local-first API setup** — "auth" means entering your own API key, stored in flutter_secure_storage; no user accounts, no backend
-- ⚙️ **Settings** with provider configuration
-- ✨ Premium UI kit: glass morphism widgets, staggered animations, shimmer, Lottie, Google Fonts
+## معماری
 
-## Architecture
+| بخش | فناوری / مسئولیت |
+|---|---|
+| پلتفرم | Flutter برای Android و iOS |
+| معماری | Clean MVVM و Riverpod |
+| ساختار | Feature-first با لایه‌های Data، Domain و Presentation |
+| مدیریت خطا | Either-style result handling با fpdart |
+| ذخیره‌سازی | Hive برای Cache، SharedPreferences برای تنظیمات ساده |
+| اعتبارنامه | flutter_secure_storage برای کلید API |
+| شبکه | Dio |
+| تولید کد | riverpod_annotation و build_runner |
 
-- **Clean MVVM + Riverpod** (riverpod_annotation + codegen)
-- **Feature-first structure**: `lib/features/{auth,chat,image_studio,settings,splash}` each with data/domain/presentation
-- **core/**: constants, errors, localization, painters, providers, services, theme, utils, widgets
-- **Errors**: fpdart-style Either handling in domain layer
-- **Storage**: Hive (cache) · flutter_secure_storage (API keys) · shared_preferences (flags)
-- **Networking**: dio
+ساختار اصلی برنامه در مسیر lib/features و ماژول‌های core قرار دارد؛ بخش‌های چت، استودیوی تصویر، تنظیمات و راه‌اندازی از یکدیگر جدا شده‌اند.
 
-## Build
+## راه‌اندازی و ساخت
 
-```bash
+پیش‌نیازها: Flutter نسخه سازگار با پروژه، Dart، Android SDK و Java موردنیاز Gradle.
+
+~~~bash
+git clone https://github.com/SaliSalvia/Salvia-AI.git
+cd Salvia-AI
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs
-flutter run             # debug on device
+flutter run
+~~~
+
+ساخت APK برای معماری‌های جداگانه:
+
+~~~bash
 flutter build apk --release --split-per-abi
-```
+~~~
 
-CI (Actions tab) builds a release APK per ABI on every push to main. Flutter 3.24.0 stable · Java 17.
+## آزمون و کنترل کیفیت
 
-## Testing
+برای بررسی محلی:
 
-```bash
+~~~bash
 flutter analyze
 flutter test
-```
+~~~
 
-Existing suites: chat domain entities, haptics utility, core widget tests. CI runs both; both are blocking.
+مخزن برای ساخت APK و اجرای آزمون‌های تعریف‌شده از GitHub Actions استفاده می‌کند. آزمون‌های موجود بخش‌هایی از منطق دامنه، ابزارهای کمکی و Widgetها را پوشش می‌دهند؛ این پوشش به معنی آزمون کامل همه Providerها یا همه دستگاه‌ها نیست.
 
-## Documentation
+## امنیت و حریم خصوصی
 
-| Document | Contents |
-| --- | --- |
-| [Product Readiness Scorecard](docs/PRODUCT_READINESS_SCORECARD.md) | Readiness assessment + 30/60/90 plan (QA, l10n, release pipeline, differentiation) |
-| [Privacy Policy](PRIVACY.md) · [Security Policy](SECURITY.md) | Legal and security policies |
-| [Contributing](CONTRIBUTING.md) | Architecture rules, PR checklist |
+- کلید API متعلق به کاربر است و باید فقط از مسیر امن برنامه وارد شود.
+- کلیدها را در سورس، Screenshot، Log یا فایل Commitشده قرار ندهید.
+- درخواست‌های چت و تولید تصویر برای پردازش به Provider انتخابی ارسال می‌شوند؛ بنابراین این برنامه آفلاین نیست.
+- سیاست نگهداری داده و هزینه مصرف تابع سرویس‌دهنده است.
+- پیش از استفاده از تصویرهای تولیدشده، حقوق محتوا و محدودیت‌های Provider را بررسی کنید.
+
+## وضعیت توسعه و نقشه راه
+
+README و Product Readiness Scorecard مخزن، شکاف‌های فعلی از جمله آزمون دستگاه واقعی، بومی‌سازی، تکمیل خط انتشار و تمایز محصول را مشخص می‌کنند. پیش از معرفی به‌عنوان محصول نهایی، این موارد را به‌صورت قابل راستی‌آزمایی ببندید.
+
+## مستندات
+
+- [ارزیابی آمادگی محصول](docs/PRODUCT_READINESS_SCORECARD.md)
+- [سیاست حریم خصوصی](PRIVACY.md)
+- [سیاست امنیت](SECURITY.md)
+- [راهنمای مشارکت](CONTRIBUTING.md)
+
+## مجوز
+
+مجوز کد و وابستگی‌ها در فایل‌های مجوز مخزن قرار دارند.
+
+---
+
+<div align="center">
+
+**Salvia AI — گفت‌وگو و آفرینش تصویر در یک فضای کاری چندارائه‌دهنده.**
+
+[مشاهده مخزن](https://github.com/SaliSalvia/Salvia-AI)
+
+</div>
